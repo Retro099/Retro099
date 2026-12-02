@@ -1,11 +1,16 @@
 # Prithivi Raj Mohanta
 
-I build and test AI systems. Below are three projects, each with its data, its numbers and where it falls short. Two of them work with Japanese text.
+I build and test AI systems. Below are a live API that reads Japanese meeting notes, a shared task on AI-agent safety, and two measured evaluations. Each entry has its numbers and its limits.
 
-**Currently (2026-10-25):** studying for JLPT N2 (syllabus started 2026-10-25), taking N2 on 6 Dec 2026; CRM extraction evaluation upgrade in progress.
+**Currently (2026-12-03):** taking JLPT N2 on 6 Dec 2026; Japanese meeting-notes API released as v1.0.0 and live on AWS Lambda since 29 Nov 2026; registered for SemEval-2027 Task 10 (AgentRisk), official evaluation 10–31 Jan 2027.
 
-| Project | What it does | Who it helps | Numbers (from the repo README) |
-|---|---|---|---|
-| [JP meeting notes → CRM fields](https://github.com/Retro099/jp-meeting-to-crm-fields) | Pulls 5 CRM fields as JSON from Japanese meeting notes with an LLM, with prompt-injection defenses | Sales teams who re-type notes into a CRM | 60.0% exact match (90/150) on 30 synthetic notes; attack success 45% → 6.7% on 40 self-written attacks; 30% → 10% on 20 unseen attacks (1 run) |
-| [Credit card fraud detection](https://github.com/Retro099/credit-card-fraud-detection) | XGBoost model that flags fraud when only 0.172% of transactions are fraud, with SHAP explanations | Fraud and risk teams | Recall 0.84, precision 0.88, PR-AUC 0.88 (98 test frauds, single split) |
-| [Japanese RAG retrieval eval](https://github.com/Retro099/japanese-rag-eval) | Compares keyword (BM25) and dense (bge-m3) search on a Japanese government white paper | Teams building search or RAG over Japanese documents | hit@5 98%, MRR 0.87 on 42 AI-drafted questions (15 hand-checked) |
+日本語の商談メモからCRMの5項目（会社名、相手、次アクション、期限、リスク）を抽出するAPIを、AWS Lambda上で公開しています。AIの精度と安全性を、実測した数値で示す評価にも取り組んでいます。JLPT N2は2026年12月6日に受験予定です。SemEval-2027 Task 10（AgentRisk）に登録済みで、公式評価は2027年1月10日〜31日です。
+
+| Project | What it does | Numbers |
+|---|---|---|
+| [JP meeting notes → CRM fields (live API)](https://github.com/Retro099/jp-meeting-extraction-service) | A live API on AWS Lambda that turns free-text Japanese sales-meeting notes into five CRM fields (company, contact, next action, deadline, risk), for sales teams who re-type notes into a CRM. The prompt, tests and defences are in [jp-meeting-to-crm-fields](https://github.com/Retro099/jp-meeting-to-crm-fields). | Prompt-injection success **8.3%** on 20 held-out attacks (30% with defences off). Frozen-test-set CI gate; deploys to Lambda through GitHub OIDC, with no AWS keys stored in GitHub. Strict exact match is currently 60.2% (mean of 3 runs, 150 fields), because next action and risk are often right in meaning but not word-for-word; contact, company and deadline already score 100%, 96% and 82%. Working toward 90-95%. Tested on synthetic notes. |
+| [SemEval-2027 Task 10 (AgentRisk)](https://agentrisk-semeval.lovable.app/) | Judges how risky an AI agent's actions are. Registered as team Retro, solo, all four subtasks. Official evaluation 10–31 Jan 2027. Code available on request. | Internal 5-fold CV on 568 training rows, not official: MAE 0.426 (TF-IDF baseline) to 0.327 (LLM-based). Official scores are not out yet. |
+| [Credit card fraud detection](https://github.com/Retro099/credit-card-fraud-detection) | Flags fraudulent card transactions when only 0.172% of them are fraud, and explains each score (SHAP) so a reviewer can see why. | Recall **0.84**, precision **0.88**, PR-AUC **0.88** (XGBoost; logistic-regression PR-AUC 0.72) on 98 test frauds. Single split, single seed; public Kaggle dataset; evaluation work, not a production system. |
+| [Japanese document search eval](https://github.com/Retro099/japanese-rag-eval) | Compares keyword (BM25) and dense (bge-m3) search on a Japanese government white paper, so a team can see which retriever finds the right page. | Dense search hit@5 **0.98** / MRR **0.87** on 42 questions; on 12 harder paraphrased questions, dense hit@1 **0.83** vs BM25 0.50–0.67. The 42 questions were AI-drafted (15 of 42 hand-checked, all 15 correct); gold questions reuse source wording, so 0.98 is optimistic; one run, 33-page corpus. |
+
+**Website:** [retro099.github.io/preview-yl8ksvu5](https://retro099.github.io/preview-yl8ksvu5/en/) — Astro, TypeScript/JavaScript, HTML/CSS, EN/JA/FR/RU, deployed with GitHub Actions to GitHub Pages. Japanese text and layout were checked by native Japanese speakers; non-technical readers could follow the site.
