@@ -10,9 +10,9 @@ I build and test AI systems. Below are a live API that reads Japanese meeting no
 
 ## Experience
 
-- **Data Scientist (LLM Evaluation)**, Outlier (Scale AI) — contract, remote — Jun 2024–present
+- **AI Engineer: LLM Evaluation & Safety**, Outlier (Scale AI) — contract, remote — Jun 2024–present
 - **Software Engineer**, self-employed — Jul 2023–May 2024
-- **Game Engineer**, GodSpeed Games — Jun 2022–Jun 2023 — Unreal Engine 4 / C++; Bunny Park on Xbox, PS4 and PC
+- **Game Developer and Tester**, GodSpeed Games — Jun 2022–Jun 2023 — Unreal Engine 4 / C++; Bunny Park on Xbox, PS4 and PC
 
 ## Projects
 
